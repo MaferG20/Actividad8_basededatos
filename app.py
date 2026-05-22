@@ -26,7 +26,7 @@ cursor = coleccion.find()
 lista_alumnos = list(cursor)
 df_raw = pd.json_normalize(lista_alumnos, sep=".")
 
-print(f"✅ Total de alumnos cargados desde MongoDB: {len(df_raw)}")
+print(f"Total de alumnos cargados desde MongoDB: {len(df_raw)}")
 
 # PARTE 2: Construccion del DataFrame de Trabajo
 df_ml = pd.DataFrame()
