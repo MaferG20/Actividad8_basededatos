@@ -10,10 +10,10 @@ import seaborn as sns
 # Configurar estilo visual
 sns.set_theme(style="whitegrid")
 colores_perfil = {
-    "SOBRESALIENTES": "#7d12e8",
-    "REGULARES": "#11c3da",
-    "REZAGADOS": "#bbf11a",
-    "RIESGO ACADEMICO": "#c216bf"
+    "SOBRESALIENTES": "#00FF00",
+    "REGULARES": "#0000FF",
+    "REZAGADOS": "#FFA500",
+    "RIESGO ACADEMICO": "#FF0000"
 }
 
 # PARTE 1: Conexion y Extraccion de Datos
