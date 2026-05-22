@@ -113,4 +113,97 @@ df_ml["perfil"] = df_ml["cluster"].map(mapeo_cluster_perfil)
 print("\n Distribución final por Perfil:")
 print(df_ml["perfil"].value_counts())
 
-#parte 8: Visualización de Resultados
+# PARTE 8: VISUALIZACIÓN DE RESULTADOS
+orden_perfiles = ["SOBRESALIENTES", "REGULARES", "REZAGADOS", "RIESGO ACADEMICO"]
+
+# GRÁFICA 1: Distribución de Alumnos por Perfil (Bar Chart)
+plt.figure(figsize=(10, 6))
+ax = sns.countplot(
+    data=df_ml, 
+    x="perfil", 
+    palette=colores_perfil, 
+    order=orden_perfiles
+)
+plt.title("Distribución de Alumnos por Perfil Académico", fontsize=14, fontweight="bold")
+plt.xlabel("Perfil", fontsize=12)
+plt.ylabel("Cantidad de Alumnos", fontsize=12)
+
+# Agregar las etiquetas de texto encima de las barras
+for container in ax.containers:
+    ax.bar_label(container, fontsize=12)
+
+plt.tight_layout()
+plt.show()
+
+# GRÁFICA 2: Vista 2D Cruda (Avance vs Promedio)
+plt.figure(figsize=(10, 6))
+sns.scatterplot(
+    data=df_ml, 
+    x="avance", 
+    y="promedio", 
+    hue="perfil", 
+    palette=colores_perfil, 
+    hue_order=orden_perfiles,
+    alpha=0.6, 
+    edgecolor="w"
+)
+plt.title("Vista 2D Cruda: Avance Porcentual vs Promedio\n(Nota la sobreposición causada por dimensiones ocultas)", fontsize=14, fontweight="bold")
+plt.xlabel("Avance Porcentual (%)", fontsize=12)
+plt.ylabel("Promedio General", fontsize=12)
+plt.legend(title="Perfil Detectado", bbox_to_anchor=(1.05, 1), loc='upper left')
+plt.tight_layout()
+plt.show()
+
+# GRÁFICA 3: Vista Multidimensional (PCA)
+var_pc1 = pca.explained_variance_ratio_[0] * 100
+var_pc2 = pca.explained_variance_ratio_[1] * 100
+var_total = var_pc1 + var_pc2
+
+plt.figure(figsize=(10, 6))
+sns.scatterplot(
+    data=df_ml, 
+    x="pca_1", 
+    y="pca_2", 
+    hue="perfil", 
+    palette=colores_perfil, 
+    hue_order=orden_perfiles,
+    alpha=0.6, 
+    edgecolor="w"
+)
+plt.title(f"Vista Multidimensional PCA (Varianza explicada: {var_total:.1f}%)\nAsí es como K-Means separa realmente a los estudiantes", fontsize=14, fontweight="bold")
+plt.xlabel(f"Componente Principal 1 ({var_pc1:.1f}%)", fontsize=12)
+plt.ylabel(f"Componente Principal 2 ({var_pc2:.1f}%)", fontsize=12)
+plt.legend(title="Perfil Detectado", bbox_to_anchor=(1.05, 1), loc='upper left')
+plt.tight_layout()
+plt.show()
+
+# GRÁFICA 4: Análisis Estadístico (Boxplots 2x2)
+fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+fig.suptitle("Análisis Estadístico de las Variables Clave por Perfil", fontsize=16, fontweight="bold")
+
+# Boxplot 1: Promedio
+sns.boxplot(ax=axes[0, 0], data=df_ml, x="perfil", y="promedio", palette=colores_perfil, order=orden_perfiles)
+axes[0, 0].set_title("Promedio General")
+axes[0, 0].set_xlabel("")
+axes[0, 0].tick_params(axis='x', rotation=15)
+
+# Boxplot 2: Avance
+sns.boxplot(ax=axes[0, 1], data=df_ml, x="perfil", y="avance", palette=colores_perfil, order=orden_perfiles)
+axes[0, 1].set_title("Avance Porcentual (%)")
+axes[0, 1].set_xlabel("")
+axes[0, 1].tick_params(axis='x', rotation=15)
+
+# Boxplot 3: Eficiencia
+sns.boxplot(ax=axes[1, 0], data=df_ml, x="perfil", y="eficiencia", palette=colores_perfil, order=orden_perfiles)
+axes[1, 0].set_title("Eficiencia Académica (%)")
+axes[1, 0].set_xlabel("")
+axes[1, 0].tick_params(axis='x', rotation=15)
+
+# Boxplot 4: Materias Reprobadas
+sns.boxplot(ax=axes[1, 1], data=df_ml, x="perfil", y="materias_reprobadas", palette=colores_perfil, order=orden_perfiles)
+axes[1, 1].set_title("Total de Materias Reprobadas")
+axes[1, 1].set_xlabel("")
+axes[1, 1].tick_params(axis='x', rotation=15)
+
+plt.tight_layout()
+plt.show()
